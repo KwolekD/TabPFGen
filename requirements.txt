@@ -1,0 +1,15 @@
+# Core libraries used by TabPFGen_inference.ipynb
+tabpfgen
+tabpfn>=2          # local TabPFN v2 (weights auto-download on first use)
+xgboost
+openml
+scikit-learn
+numpy
+torch
+
+# Plotting for the optional visualization cell (tabpfgen.visuals)
+matplotlib
+
+# JupyterLab to run the notebook inside the container
+jupyterlab
+ipywidgets
