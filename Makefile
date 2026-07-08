@@ -5,10 +5,18 @@ TAG        ?= latest
 HOST_PORT  ?= 8888
 CACHE_VOL  ?= tabpfgen-cache
 
+# TabPFN needs a one-time license token (https://ux.priorlabs.ai). It is read
+# from a local .env file (copy .env.example -> .env). We pass that file into the
+# container when it exists, and also forward TABPFN_TOKEN from the shell as a
+# fallback. The notebook additionally loads .env itself via python-dotenv.
+ENV_FILE := $(wildcard .env)
+
 # Mount the project so notebook edits/outputs persist on the host, and keep a
 # named volume for TabPFN weights so they download only once.
 RUN_FLAGS = --rm -it \
 	-p $(HOST_PORT):8888 \
+	$(if $(ENV_FILE),--env-file .env,) \
+	-e TABPFN_TOKEN \
 	-v "$(CURDIR)":/workspace \
 	-v $(CACHE_VOL):/workspace/.cache
 

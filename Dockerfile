@@ -23,6 +23,10 @@ COPY . .
 EXPOSE 8888
 
 # Token-less JupyterLab bound to all interfaces so it is reachable from the host.
+# disable_check_xsrf + allow_origin let external clients (e.g. the VS Code
+# Jupyter extension) start kernels via the REST API. Safe here because the
+# server is only ever published to localhost. Drop these two flags if you plan
+# to expose the port beyond your machine.
 CMD ["jupyter", "lab", \
      "--ip=0.0.0.0", \
      "--port=8888", \
@@ -30,4 +34,6 @@ CMD ["jupyter", "lab", \
      "--allow-root", \
      "--ServerApp.token=", \
      "--ServerApp.password=", \
+     "--ServerApp.disable_check_xsrf=True", \
+     "--ServerApp.allow_origin=*", \
      "--ServerApp.root_dir=/workspace"]

@@ -13,3 +13,6 @@ matplotlib
 # JupyterLab to run the notebook inside the container
 jupyterlab
 ipywidgets
+
+# Load TABPFN_TOKEN (and other secrets) from a local .env file
+python-dotenv

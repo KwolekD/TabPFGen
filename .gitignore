@@ -13,6 +13,13 @@ env/
 # Jupyter
 .ipynb_checkpoints/
 
+# Secrets — real token lives here; .env.example (template) stays tracked
+.env
+
+# Large model checkpoints — download manually (see models/README.md)
+models/*.ckpt
+models/config.json
+
 # OS / editor
 .DS_Store
 .idea/
